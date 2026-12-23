@@ -76,20 +76,12 @@
   view_mode ? 'node--view-mode-' ~ view_mode|clean_class,
   'clearfix',
 ] %}
-{% if not page %}
 <article{{ attributes.addClass(classes).setAttribute('id', 'node-' ~ node.id).removeAttribute('role') }}>
-  {% endif %}
-
   {% if not is_front %}
     {{ content.field_page_top_image }}
-
-    {{ drupal_block('page_title_block', wrapper=false) }}
-
+    <h1 class="page-title">{{ label }}</h1>
   {% endif %}
-
   <div{{ content_attributes.addClass('content') }}>
     {{ content | without('field_page_top_image') }}
   </div>
-  {% if not page %}
 </article>
-{% endif %}
